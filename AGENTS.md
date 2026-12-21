@@ -45,3 +45,11 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Site architecture
+
+- Copy and facts live in `src/site/content.ts`; the page, FAQ and JSON-LD (`src/site/seo.ts`) all read from it. Why: names and answers must be identical everywhere.
+- The page is server-rendered static markup; scroll motion is wired imperatively in `src/site/motion.ts`, loaded in an effect. Hidden or pinned states apply only under `html.is-motion`. Why: content stays readable without JS and with reduced motion.
+- 3D is plain three.js (no React Three Fiber) in `src/site/three/`: one WebGL renderer draws each chapter and copies it into that chapter's 2D canvas; one `build*()` function per chapter in `builders.ts`. Why: one GPU context for four stages, lazy-loaded off the first paint.
+- The 3D is built on three.js with the `3d-game` skill. Before any change to the 3D, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.
+- three, gsap and lenis are pinned to exact versions. Why: the user asked for pinned libraries.
