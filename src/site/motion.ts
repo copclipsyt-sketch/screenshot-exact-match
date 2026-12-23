@@ -17,6 +17,16 @@ const CHAPTERS: StageName[] = ["sonance", "vyron", "verixa"];
 const WIPE = 0.2;
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
+// Footer wordmark: scale the type so "JWT SMITH" fills the full width.
+const fitFooter = () => {
+  const box = document.querySelector<HTMLElement>(".footer-giant");
+  const text = box?.querySelector<HTMLElement>("span");
+  if (!box || !text) return;
+  text.style.fontSize = "100px";
+  const width = text.getBoundingClientRect().width;
+  if (width > 0) text.style.fontSize = `${(100 * box.clientWidth) / width}px`;
+};
+
 export function initMotion(): () => void {
   const html = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,15 +46,6 @@ export function initMotion(): () => void {
   const loader = document.querySelector<HTMLElement>(".loader");
   const hero = document.querySelector<HTMLElement>(".hero");
 
-  // Footer wordmark: scale the type so "JWT SMITH" fills the full width.
-  const fitFooter = () => {
-    const box = document.querySelector<HTMLElement>(".footer-giant");
-    const text = box?.querySelector<HTMLElement>("span");
-    if (!box || !text) return;
-    text.style.fontSize = "100px";
-    const width = text.getBoundingClientRect().width;
-    if (width > 0) text.style.fontSize = `${(100 * box.clientWidth) / width}px`;
-  };
   fitFooter();
   window.addEventListener("resize", fitFooter, { signal });
   void document.fonts.ready.then(fitFooter);
@@ -93,7 +94,7 @@ export function initMotion(): () => void {
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   const lenis = new Lenis({ lerp: 0.11 });
-  lenis.on("scroll", ScrollTrigger.update);
+  lenis.on("scroll", () => ScrollTrigger.update());
   const raf = (time: number) => lenis.raf(time * 1000);
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);
@@ -308,9 +309,13 @@ export function initMotion(): () => void {
         },
         { signal },
       );
-      el.addEventListener("pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" }), {
-        signal,
-      });
+      el.addEventListener(
+        "pointerleave",
+        () => {
+          gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" });
+        },
+        { signal },
+      );
     });
   }
 

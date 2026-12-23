@@ -28,7 +28,7 @@ export const submitApplication = createServerFn({ method: "POST" })
         text: `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`,
         replyTo: email,
       },
-      { ...(apiKey ? { apiKey } : {}), idempotencyKey: `application-${id}` },
+      { apiKey, idempotencyKey: `application-${id}` },
     );
     return { ok: true };
   });
