@@ -4,9 +4,6 @@
  * Nothing in this file is invented beyond what the company has stated.
  */
 
-/** Public address of the published site (canonical URL, sitemap, JSON-LD). */
-export const SITE_URL = "https://SITE_URL_PLACEHOLDER";
-
 export const COMPANY = "Jwt Smith Technologies";
 export const LAUNCH_YEAR = "2027";
 export const LAUNCH_TAG = `Launching ${LAUNCH_YEAR}`;
@@ -146,12 +143,6 @@ export const FAQS = [
   },
   {
     q: "How do I join?",
-    a: "Pick a role in the Join us section — Security Researcher, Full-stack Developer, UI/UX Designer or Content/Marketing — then use the contact form to copy your message and paste it in a LinkedIn DM.",
+    a: "Pick a role in the Join us section — Security Researcher, Full-stack Developer, UI/UX Designer or Content/Marketing — then send your application through the form on this page.",
   },
 ];
-
-/** The text the contact form copies to the clipboard. */
-export function composeMessage(name: string, topic: string, message: string): string {
-  const who = name.trim() === "" ? "" : ` I'm ${name.trim()}.`;
-  return [`Hi ${COMPANY} team.${who}`, `Topic: ${topic}`, "", message.trim()].join("\n").trim();
-}

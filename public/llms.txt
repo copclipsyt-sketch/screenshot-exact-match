@@ -1,0 +1,18 @@
+# Jwt Smith Technologies
+
+> Jwt Smith Technologies is a cybersecurity-led product company building three products: Sonance, Vyron and Verixa. All three are launching in 2027.
+
+## Founders
+
+- Amol Yadav (also known as Jwt Smith) — Founder. Cybersecurity Researcher & Penetration Tester; Reverse Engineering; AI & LLM Security. CERT-In responsible disclosure.
+- Aarushi Bahir (also known as JwtAaru) — Co-Founder. Cybersecurity Researcher & Penetration Tester; Web Application Penetration Tester; AI & LLM Security. Portfolio: https://jwtaaru.github.io/jwtaaru-portfolio/
+
+## Products
+
+- Sonance (Music, launching 2027): a music app with song previews and discovery. It pulls its catalogue from YouTube Music.
+- Vyron (Cybersecurity, launching 2027): an autonomous AI agent for authorized security testing, powered by a local LLM through Ollama. Data stays on your machine. For use only on systems you own or have explicit permission to test.
+- Verixa (Education, launching 2027): a skill-learning platform with courses, progress tracking and career paths.
+
+## Joining
+
+Open roles: Security Researcher, Full-stack Developer, UI/UX Designer, Content/Marketing. Applications are sent through the form on the home page.
