@@ -1,9 +1,9 @@
 import { Fragment, useState } from "react";
 
 import markAsset from "@/assets/jwt-smith-mark.png.asset.json";
-import sonanceAsset from "@/assets/sonance-logo.png.asset.json";
-import verixaAsset from "@/assets/verixa-logo.png.asset.json";
-import vyronAsset from "@/assets/vyron-logo.png.asset.json";
+import sonanceAsset from "@/assets/sonance-mark.png.asset.json";
+import verixaAsset from "@/assets/verixa-mark.png.asset.json";
+import vyronAsset from "@/assets/vyron-mark.png.asset.json";
 
 import { ContactForm } from "./ContactForm";
 import {
