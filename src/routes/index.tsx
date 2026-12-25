@@ -1,7 +1,9 @@
 import { createFileRoute, type ErrorComponentProps } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect } from "react";
 
 import { getRequestOrigin } from "@/lib/origin.functions";
+import { recordVisit } from "@/lib/visits.functions";
 import { SEO } from "@/site/content";
 import { SitePage } from "@/site/Page";
 import { buildJsonLd } from "@/site/seo";
@@ -30,7 +32,19 @@ export const Route = createFileRoute("/")({
   notFoundComponent: IndexNotFound,
 });
 
+// Counted once per page load, not once per render.
+let visitSent = false;
+
 function Index() {
+  const sendVisit = useServerFn(recordVisit);
+  useEffect(() => {
+    if (visitSent) return;
+    visitSent = true;
+    sendVisit({ data: { path: window.location.pathname, referrer: document.referrer } }).catch(() => {
+      // Stats are best effort; the page works without them.
+    });
+  }, [sendVisit]);
+
   // Scroll motion and 3D load after the page is readable.
   useEffect(() => {
     let dispose: (() => void) | undefined;

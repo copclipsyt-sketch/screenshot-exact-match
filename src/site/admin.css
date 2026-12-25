@@ -1,0 +1,249 @@
+/* Admin portal: the site's ink-on-paper look, laid out for reading rows. */
+.admin {
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  min-height: 100vh;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--pad) 5rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.admin :focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+.admin--center {
+  display: grid;
+  place-items: center;
+}
+.admin-card {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 28rem;
+  border: 2px solid var(--ink);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+.admin-title {
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+}
+.admin-lede {
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+}
+.admin-wide {
+  width: 100%;
+}
+.admin-back:hover,
+.admin-link:hover {
+  color: var(--signal);
+}
+.admin-small {
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.7rem;
+}
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1.5rem;
+}
+.admin-user {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.admin-email {
+  overflow-wrap: anywhere;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  border-bottom: 2px solid var(--ink);
+}
+.admin-stats li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem 1.5rem 0;
+}
+.admin-stat {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+}
+.admin-section {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+.admin-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.admin-h2 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+.admin-sub {
+  margin: 0 0 0.9rem;
+  opacity: 0.65;
+}
+.admin-empty {
+  border: 2px dashed color-mix(in oklab, var(--ink) 35%, transparent);
+  padding: 1.5rem;
+}
+.admin-split {
+  display: grid;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 900px) {
+  .admin-split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+.admin-chart {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 0.35rem;
+  height: 13rem;
+  border-bottom: 2px solid var(--ink);
+}
+.admin-chart li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  min-width: 0;
+  padding-bottom: 0;
+}
+.admin-bar {
+  width: 100%;
+  min-height: 2px;
+  background: var(--ink);
+}
+.admin-chart li:last-child .admin-bar {
+  background: var(--signal);
+}
+.admin-bar-value {
+  font-size: 0.62rem;
+  letter-spacing: 0;
+}
+.admin-bar-day {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  font-size: 0.62rem;
+  letter-spacing: 0;
+  opacity: 0.65;
+}
+.admin-chart + * {
+  margin-top: 2rem;
+}
+.admin-split > div:first-child {
+  padding-bottom: 1.5rem;
+}
+.admin-countries li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 25%, transparent);
+  padding: 0.6rem 0;
+}
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 2px solid var(--ink);
+}
+.admin-table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.admin-table th,
+.admin-table td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.admin-table thead {
+  background: var(--ink);
+  color: var(--paper);
+}
+.admin-table tbody tr + tr {
+  border-top: 1px solid color-mix(in oklab, var(--ink) 25%, transparent);
+}
+.admin-ip {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.admin-apps {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .admin-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.admin-app {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  padding: 1.25rem;
+}
+.admin-app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.admin-app-who {
+  min-width: 0;
+}
+.admin-app-who h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.admin-link {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.admin-topic {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.35rem 0.6rem;
+}
+.admin-message {
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.admin-app-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 25%, transparent);
+  padding-top: 0.9rem;
+}
+.admin-delete {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.admin-delete:hover {
+  color: var(--signal);
+}

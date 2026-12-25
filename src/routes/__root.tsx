@@ -125,6 +125,30 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  // One listener for the whole app: pages re-check access when someone signs in or out.
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    import("@/integrations/supabase/client")
+      .then(({ supabase }) => {
+        if (cancelled) return;
+        const { data } = supabase.auth.onAuthStateChange((event) => {
+          if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+          router.invalidate().catch((error: unknown) => console.error(error));
+          if (event !== "SIGNED_OUT") {
+            queryClient.invalidateQueries().catch((error: unknown) => console.error(error));
+          }
+        });
+        stop = () => data.subscription.unsubscribe();
+      })
+      .catch((error: unknown) => console.error("Sign-in state failed to load", error));
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

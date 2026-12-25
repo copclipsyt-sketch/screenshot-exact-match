@@ -53,3 +53,4 @@ Common findings:
 - 3D is plain three.js (no React Three Fiber) in `src/site/three/`: one WebGL renderer draws each chapter and copies it into that chapter's 2D canvas; one `build*()` function per chapter in `builders.ts`. Why: one GPU context for four stages, lazy-loaded off the first paint.
 - The 3D is built on three.js with the `3d-game` skill. Before any change to the 3D, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.
 - three, gsap and lenis are pinned to exact versions. Why: the user asked for pinned libraries.
+- The admin portal lives under `src/routes/_authenticated/` with its UI in `src/site/admin/`; every admin server function runs as the signed-in caller and checks `has_role(..., 'admin')` before reading or deleting. Why: the page gate alone does not protect the data.

@@ -841,6 +841,10 @@ html.is-motion .manifesto .w.on {
 .footer-links a:hover {
   color: var(--signal);
 }
+.footer-note {
+  margin-top: 1.25rem;
+  opacity: 0.6;
+}
 .footer-giant {
   overflow: hidden;
   margin-top: clamp(2rem, 5vw, 4rem);

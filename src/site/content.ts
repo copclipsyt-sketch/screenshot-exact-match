@@ -7,6 +7,7 @@
 export const COMPANY = "Jwt Smith Technologies";
 export const LAUNCH_YEAR = "2027";
 export const LAUNCH_TAG = `Launching ${LAUNCH_YEAR}`;
+export const PRIVACY_NOTE = "This site records visits, including IP address, for its own statistics.";
 
 export const SEO = {
   title: "Jwt Smith Technologies | Sonance, Vyron & Verixa — Amol Yadav & Aarushi Bahir",

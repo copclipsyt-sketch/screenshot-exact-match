@@ -320,6 +320,7 @@ export function SitePage() {
             </a>
           </nav>
         </div>
+        <p className="label footer-note">{PRIVACY_NOTE}</p>
         <div className="footer-giant" aria-hidden="true">
           <span className="display">JWT SMITH</span>
         </div>
