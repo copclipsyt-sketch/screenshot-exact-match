@@ -14,6 +14,7 @@ import {
   GENERAL_TOPIC,
   LAUNCH_TAG,
   MANIFESTO,
+  PRIVACY_NOTE,
   PRODUCTS,
   ROLES,
   type Product,

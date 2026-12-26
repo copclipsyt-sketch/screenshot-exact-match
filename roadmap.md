@@ -1,5 +1,4 @@
 # Roadmap
 
-- [ ] Admin portal: sign-in, applications list, visitor stats with IP
-- [ ] Give admin access to jwtsmith.dev@gmail.com and aarushi.cmd@gmail.com
+- [ ] Admin dashboard: look at it signed in as an admin (needs the user's Google sign-in) and confirm the IP shows on the live site
 - [ ] Publish — waits on the user's go-ahead
